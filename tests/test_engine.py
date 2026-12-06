@@ -373,3 +373,104 @@ def test_api_rate_limiting(client, monkeypatch):
     r4 = client.post("/api/v1/check", json={"message": "Exceeded check"})
     assert r4.status_code == 429
     assert r4.get_json()["status"] == 429
+
+
+# ==========================================
+# HINDI, HINGLISH, EMAIL, URL & FILE UPLOAD TESTS
+# ==========================================
+def test_hindi_and_hinglish_detection():
+    assert detect_language("आपका बैंक खाता आज बंद हो जाएगा, तुरंत केवाईसी अपडेट करें") == "hi"
+    assert detect_language("Aapka bank khata aaj band ho jayega, turant KYC update karo") == "hinglish"
+    assert detect_language("Bhai aap kaise ho? Aaj shaam ko milte hain") == "hinglish"
+
+
+def test_hindi_hinglish_email_and_www_scams():
+    r_www = check_message("click this www.check.com link for scam")
+    assert r_www["verdict"] in ("Suspicious", "Likely Scam")
+    assert r_www["risk"] >= 55
+    assert len(r_www["highlight_spans"]) >= 1
+
+    r_cash = check_message("click this www.cashfree.com link to get 5 lakhs cash price")
+    assert r_cash["verdict"] == "Likely Scam"
+    assert r_cash["risk"] >= 70
+    assert len(r_cash["highlight_spans"]) >= 1
+
+    r_hi = check_message("आपका बैंक खाता आज बंद हो जाएगा, तुरंत केवाईसी अपडेट करें")
+    assert r_hi["detected_language"] == "hi"
+    assert r_hi["verdict"] == "Likely Scam"
+
+    r_hgl = check_message("Aapka bank khata aaj band ho jayega, turant KYC update karo warna block hoga")
+    assert r_hgl["detected_language"] == "hinglish"
+    assert r_hgl["verdict"] == "Likely Scam"
+
+    r_hgl_safe = check_message("Bhai aap kaise ho? Aaj shaam ko milte hain")
+    assert r_hgl_safe["detected_language"] == "hinglish"
+    assert r_hgl_safe["verdict"] == "Safe"
+
+    r_email = check_message("Subject: Urgent Action Required - Your account is suspended, verify your account now")
+    assert r_email["verdict"] == "Likely Scam"
+
+
+def test_file_upload_image_ocr_zip_and_pdf(client):
+    import io
+    import zipfile
+    from PIL import Image, ImageDraw
+
+    env = {"REMOTE_ADDR": "10.0.0.99"}
+
+    # 1. PNG Screenshot OCR test
+    img = Image.new("RGB", (900, 180), color="white")
+    draw = ImageDraw.Draw(img)
+    draw.text((20, 60), "URGENT: Your SBI account will be blocked. Update KYC at http://sbi-kyc.xyz", fill="black")
+    img_buf = io.BytesIO()
+    img.save(img_buf, format="PNG")
+    img_buf.seek(0)
+
+    res_img = client.post(
+        "/api/v1/check/file",
+        data={"file": (img_buf, "screenshot.png")},
+        content_type="multipart/form-data",
+        environ_base=env,
+    )
+    assert res_img.status_code == 200
+    d_img = res_img.get_json()
+    assert d_img["file_info"]["extension"] == ".png"
+    assert d_img["verdict"] == "Likely Scam"
+
+    # 2. ZIP with dangerous APK inside
+    zip_buf = io.BytesIO()
+    with zipfile.ZipFile(zip_buf, "w") as zf:
+        zf.writestr("notes.txt", "Install this update")
+        zf.writestr("SBI_Update.apk", b"fake-apk-payload")
+    zip_buf.seek(0)
+
+    res_zip = client.post(
+        "/api/v1/check/file",
+        data={"file": (zip_buf, "bundle.zip")},
+        content_type="multipart/form-data",
+        environ_base=env,
+    )
+    assert res_zip.status_code == 200
+    d_zip = res_zip.get_json()
+    assert d_zip["verdict"] == "Likely Scam"
+    assert "SBI_Update.apk" in d_zip["file_info"]["dangerous_files"]
+
+    # 3. EML email file upload
+    eml_bytes = b"From: alert@fake-bank.xyz\r\nSubject: Urgent: Account Suspended\r\n\r\nDear customer, verify your account or it will be blocked."
+    res_eml = client.post(
+        "/api/v1/check/file",
+        data={"file": (io.BytesIO(eml_bytes), "phish.eml")},
+        content_type="multipart/form-data",
+        environ_base=env,
+    )
+    assert res_eml.status_code == 200
+    assert res_eml.get_json()["verdict"] == "Likely Scam"
+
+    # 4. Unsupported extension returns 400
+    res_bad = client.post(
+        "/api/v1/check/file",
+        data={"file": (io.BytesIO(b"test"), "malware.exe")},
+        content_type="multipart/form-data",
+        environ_base=env,
+    )
+    assert res_bad.status_code == 400

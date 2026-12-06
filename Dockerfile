@@ -14,9 +14,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install curl for HEALTHCHECK and build tools
+# Install curl for HEALTHCHECK, Tesseract for OCR, and libarchive-tools for RAR/ZIP
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
+    tesseract-ocr \
+    tesseract-ocr-eng \
+    libarchive-tools \
     && rm -rf /var/lib/apt/lists/*
 
 # Install python dependencies first for layer caching
@@ -44,7 +47,7 @@ EXPOSE 5000
 
 # Health check endpoint
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:5000/health || exit 1
+    CMD curl -f http://localhost:${PORT:-5000}/health || exit 1
 
-# Production WSGI server
-CMD ["waitress-serve", "--listen=0.0.0.0:5000", "--call", "app.server:create_app"]
+# Production WSGI server (uses Render's dynamic PORT if set)
+CMD ["sh", "-c", "waitress-serve --listen=0.0.0.0:${PORT:-5000} --call app.server:create_app"]

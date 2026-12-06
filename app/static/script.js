@@ -25,7 +25,7 @@
       announcementText: "விக்சித் பாரத் ஹேக்கத்தான் 2026 | டிஜிட்டல் பாதுகாப்பு & சைபர் மோசடி தடுப்பு உதவி தளம்",
       tagline: "பொதுமக்கள் மோசடி தடுப்பு மற்றும் புகார் வழிகாட்டி",
       trustPrivacy: "100% தனிநபர் பாதுகாப்பு (Zero Data Stored)",
-      trustLangs: "தமிழ், Tanglish & English ஆதரவு",
+      trustLangs: "தமிழ், Tanglish, Hindi, Hinglish & English ஆதரவு",
       trustSpeed: "உடனடி AI & விதிமுறை ஆய்வு (Instant)",
       trustHelpline: "1930 தேசிய உதவி எண் இணைப்பு",
       inputTitle: "செய்தியைச் சரிபார்க்கவும்",
@@ -111,7 +111,11 @@
       privacyText: "உங்கள் செய்திகள் சர்வரில் சேமிக்கப்படாது. நீங்கள் விருப்பப்பட்டு கருத்து தெரிவிக்கும் பட்சத்தில் மட்டுமே தனிநபர் விவரங்கள் நீக்கப்பட்டு ஆய்வுக்கு உட்படுத்தப்படும்.",
       langBadgeTa: "தமிழ் (Tamil Script)",
       langBadgeTgl: "Tanglish (தமிழ் & English)",
+      langBadgeHi: "हिन्दी (Hindi Script)",
+      langBadgeHgl: "Hinglish (Hindi in English)",
       langBadgeEn: "English",
+      btnUploadFile: "கோப்பு / ஸ்கிரீன்ஷாட் பதிவேற்றவும்",
+      fileTypesHint: "PDF, PNG, JPG, JPEG, ZIP, RAR, EML (Max 10MB)",
       verdictSafe: "பாதுகாப்பானது (Safe)",
       verdictSuspicious: "சந்தேகத்திற்குரியது (Suspicious)",
       verdictScam: "மோசடி சாத்தியம் (Likely Scam)",
@@ -122,11 +126,11 @@
       announcementText: "Viksit Bharat Hackathon 2026 | Digital Safety & Cyber Fraud Awareness Assistant",
       tagline: "Citizen Scam Detection & Reporting Assistant",
       trustPrivacy: "100% Privacy by Design (Zero Data Stored)",
-      trustLangs: "Tamil, Tanglish & English Support",
+      trustLangs: "Tamil, Tanglish, Hindi, Hinglish & English Support",
       trustSpeed: "Instant Rule & ML Detection Engine",
       trustHelpline: "1930 National Helpline Connected",
       inputTitle: "Check Message for Scam",
-      inputDesc: "Paste any SMS or WhatsApp message below to instantly detect fraud, examine red flags, and get safety advice.",
+      inputDesc: "Paste any SMS, WhatsApp, or Email text below—or upload a PDF, screenshot, ZIP, or RAR file to detect fraud.",
       inputLabel: "Paste Message Here:",
       btnPaste: "Paste",
       placeholder: "e.g., Dear customer, your bank account will be blocked within 24 hours. Update KYC at...",
@@ -208,7 +212,11 @@
       privacyText: "Your messages are processed in-memory and NEVER stored. Only optional feedback with redacted PII is retained for quality improvement.",
       langBadgeTa: "Tamil Script",
       langBadgeTgl: "Tanglish (Tamil in English)",
+      langBadgeHi: "Hindi Script (हिन्दी)",
+      langBadgeHgl: "Hinglish (Hindi in English)",
       langBadgeEn: "English",
+      btnUploadFile: "Upload File / Screenshot",
+      fileTypesHint: "PDF, PNG, JPG, JPEG, ZIP, RAR, EML (Max 10MB)",
       verdictSafe: "Safe",
       verdictSuspicious: "Suspicious",
       verdictScam: "Likely Scam",
@@ -257,6 +265,10 @@
   const fbYesBtn = document.getElementById('fb-yes-btn');
   const fbNoBtn = document.getElementById('fb-no-btn');
   const feedbackMsg = document.getElementById('feedback-msg');
+  const fileDropzone = document.getElementById('file-dropzone');
+  const fileInput = document.getElementById('file-input');
+  const fileBrowseBtn = document.getElementById('file-browse-btn');
+  const fileStatus = document.getElementById('file-status');
 
   // --- SAFE LOCALSTORAGE ---
   function getStored(key, fallback) {
@@ -424,6 +436,10 @@
       langBadge.textContent = dict.langBadgeTa;
     } else if (data.detected_language === 'tanglish') {
       langBadge.textContent = dict.langBadgeTgl;
+    } else if (data.detected_language === 'hi') {
+      langBadge.textContent = dict.langBadgeHi;
+    } else if (data.detected_language === 'hinglish') {
+      langBadge.textContent = dict.langBadgeHgl;
     } else {
       langBadge.textContent = dict.langBadgeEn;
     }
@@ -582,6 +598,56 @@
     }
   }
 
+  // --- FILE UPLOAD CHECK ---
+  async function performFileCheck(file) {
+    if (!file) return;
+    const dict = TRANSLATIONS[currentLang];
+
+    fileStatus.style.display = 'inline-flex';
+    fileStatus.textContent = `⏳ Scanning ${file.name}...`;
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch('/api/v1/check/file', {
+        method: 'POST',
+        body: formData
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || `HTTP ${response.status}`);
+      }
+
+      if (result.file_info && result.file_info.extracted_preview) {
+        messageInput.value = result.file_info.extracted_preview.slice(0, 2000);
+        updateCharCounter();
+      }
+
+      const info = result.file_info || {};
+      const extra = info.dangerous_files && info.dangerous_files.length
+        ? ` | ⚠️ ${info.dangerous_files.length} dangerous file(s)`
+        : '';
+      fileStatus.textContent = `📄 ${info.filename || file.name} (${info.extracted_chars || 0} chars${extra})`;
+
+      renderResults(result);
+      if (window.innerWidth <= 950) {
+        document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+      }
+    } catch (err) {
+      console.error("File Check Error:", err);
+      fileStatus.textContent = `❌ ${err.message || dict.errorGeneric}`;
+      alert(err.message || dict.errorGeneric);
+    } finally {
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+      fileInput.value = '';
+    }
+  }
+
   // --- COMPLAINT DRAFT BUILDER ---
   function buildComplaintDraft() {
     if (!lastAnalysis) return "";
@@ -724,9 +790,37 @@
       activeResults.style.display = 'none';
       emptyState.style.display = 'block';
       langBadge.style.display = 'none';
+      if (fileStatus) {
+        fileStatus.style.display = 'none';
+        fileStatus.textContent = '';
+      }
+      if (fileInput) fileInput.value = '';
       if (synth) synth.cancel();
       messageInput.focus();
     });
+
+    if (fileBrowseBtn && fileInput && fileDropzone) {
+      fileBrowseBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          performFileCheck(e.target.files[0]);
+        }
+      });
+      fileDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileDropzone.classList.add('drag-over');
+      });
+      fileDropzone.addEventListener('dragleave', () => {
+        fileDropzone.classList.remove('drag-over');
+      });
+      fileDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileDropzone.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          performFileCheck(e.dataTransfer.files[0]);
+        }
+      });
+    }
 
     document.querySelectorAll('.chip-btn').forEach(btn => {
       btn.addEventListener('click', () => {

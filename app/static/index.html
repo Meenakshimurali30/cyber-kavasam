@@ -68,7 +68,7 @@
         </div>
         <div class="trust-item">
           <span class="trust-icon" aria-hidden="true">🌐</span>
-          <span class="trust-label" data-i18n="trustLangs">தமிழ், Tanglish & English ஆதரவு</span>
+          <span class="trust-label" data-i18n="trustLangs">தமிழ், Tanglish, Hindi, Hinglish & English</span>
         </div>
         <div class="trust-item">
           <span class="trust-icon" aria-hidden="true">⚡</span>
@@ -91,7 +91,7 @@
             <div>
               <h2 id="input-heading" data-i18n="inputTitle">செய்தியைச் சரிபார்க்கவும் (Check Message)</h2>
               <p class="section-desc" data-i18n="inputDesc">
-                உங்களுக்கு வந்த SMS அல்லது WhatsApp செய்தியை கீழே ஒட்டி, அது மோசடியா என்பதை உடனடியாக அறிந்து கொள்ளுங்கள்.
+                உங்களுக்கு வந்த SMS, WhatsApp, Email செய்தி அல்லது கோப்பை (PDF, Screenshot, ZIP, RAR) கீழே சோதிக்கவும்.
               </p>
             </div>
           </div>
@@ -116,6 +116,18 @@
                 required
                 aria-describedby="char-counter"
               ></textarea>
+            </div>
+
+            <!-- File Upload (PDF, Screenshot, ZIP, RAR, EML) -->
+            <div class="file-upload-box" id="file-dropzone">
+              <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.zip,.rar,.txt,.eml" hidden />
+              <div class="file-upload-row">
+                <button type="button" id="file-browse-btn" class="file-upload-btn">
+                  <span aria-hidden="true">📎</span> <span data-i18n="btnUploadFile">கோப்பு / ஸ்கிரீன்ஷாட் பதிவேற்றவும் (Upload File)</span>
+                </button>
+                <span class="file-types-hint" data-i18n="fileTypesHint">PDF, PNG, JPG, JPEG, ZIP, RAR, EML (Max 10MB)</span>
+              </div>
+              <div id="file-status" class="file-status-pill" style="display: none;"></div>
             </div>
 
             <!-- Categorized Example Chips -->

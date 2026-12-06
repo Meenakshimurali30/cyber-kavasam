@@ -62,10 +62,11 @@ RULES = [
         "en_reason": "Threatens fake 'digital arrest' or illegal parcel seizure by law enforcement",
         "ta_reason": "காவல்துறை அல்லது சிபிஐ பெயரில் 'டிஜிட்டல் கைது' அல்லது பார்சல் வழக்கில் மிரட்டுகிறது",
         "patterns": [
-            r"(?i)(cbi|mumbai police|delhi police|cyber crime|narcotics control|ncb|சைபர் கிரைம்|காவல்துறை|போலீஸ்|சிபிஐ)\b.*?(digital arrest|skype|video call|warrant|drugs|seized|illegal|டிஜிட்டல் கைது|ஸ்கைப்|வீடியோ கால்|பண மோசடி)",
-            r"(?i)(digital arrest|டிஜிட்டல் கைது|வீடியோ கால்|video conference|ஸ்கைப்|skype)",
-            r"(?i)(போதைப்பொருள்|பார்சல்|பிடிவாரண்ட்|customs|illegal consignment).*?(கைது|arrest|police|போலீஸ்|வாட்ஸ்அப் கால்)",
+            r"(?i)(cbi|mumbai police|delhi police|cyber crime|narcotics control|ncb|சைபர் கிரைம்|காவல்துறை|போலீஸ்|சிபிஐ|सीबीआई|पुलिस|साइबर क्राइम)\b.*?(digital arrest|skype|video call|warrant|drugs|seized|illegal|டிஜிட்டல் கைது|ஸ்கைப்|வீடியோ கால்|பண மோசடி|डिजिटल अरेस्ट|गिरफ्तार|पार्सल|ड्रग्स|वीडियो कॉल)",
+            r"(?i)(digital arrest|டிஜிட்டல் கைது|வீடியோ கால்|video conference|ஸ்கைப்|skype|डिजिटल अरेस्ट)",
+            r"(?i)(போதைப்பொருள்|பார்சல்|பிடிவாரண்ட்|customs|illegal consignment|ड्रग्स|पार्सल|कस्टम्स).*?(கைது|arrest|police|போலீஸ்|வாட்ஸ்அப் கால்|गिरफ्तार|पुलिस|वीडियो कॉल)",
             r"(?i)(drugs parcel|illegal consignment|contraband).*?(police|arrest|customs)",
+            r"(?i)(police|cbi|cyber crime|customs|station|thana).*?(la irunthu|pesurom|se bol rahe|drugs|parcel|aadhaar).*?(video call|skype|arrest|kaidhu|giraftar|vanthuruku|vaanga)",
         ]
     },
     {
@@ -75,9 +76,10 @@ RULES = [
         "en_reason": "Fake electricity bill threat claiming immediate power disconnection tonight",
         "ta_reason": "மின் கட்டணம் செலுத்தவில்லை என இன்றிரவே மின்சாரம் துண்டிக்கப்படும் என மிரட்டுகிறது",
         "patterns": [
-            r"(?i)(tneb|electricity|power disconnect|மின் இணைப்பு|மின்சாரம்).*?(night 9\.?30|இன்று இரவு|துண்டிக்கப்படும்|disconnect tonight|officer \d{10})",
-            r"(?i)(previous month bill was not updated|eb bill pending).*?(disconnect|contact officer|call \d{10})",
+            r"(?i)(tneb|electricity|power disconnect|மின் இணைப்பு|மின்சாரம்|बिजली|bijli).*?(night 9\.?30|இன்று இரவு|துண்டிக்கப்படும்|disconnect tonight|officer \d{10}|आज रात|काट दी जाएगी|कट जाएगा|cut ho jayegi)",
+            r"(?i)(previous month bill was not updated|eb bill pending|बिजली बिल बकाया).*?(disconnect|contact officer|call \d{10}|संपर्क करें)",
             r"(?i)(மின் கட்டண பாக்கி|மின் இணைப்பு துண்டிப்பு).*?(உடனே|தொடர்பு கொள்ளவும்|\d{10})",
+            r"(?i)(tneb|eb|current|electricity|bijli|light).*?(bill|kattala|nahi bhara|cut aagum|cut pannuvanga|cut ho jayega|disconnect).*?(night|rathri|raat|maniku|baje|call pan(n)?unga|call karo|\d{10})",
         ]
     },
     {
@@ -88,8 +90,9 @@ RULES = [
         "ta_reason": "KYC அல்லது பான் கார்டு உடனே புதுப்பிக்காவிட்டால் வங்கி கணக்கு முடக்கப்படும் என மிரட்டுகிறது",
         "patterns": [
             r"(?i)(account (will be|has been) (blocked|suspended|deactivated|put on hold)).*?(kyc|pan|verify|reactivate)",
-            r"(?i)(வங்கி கணக்கு|account).*?(முடக்கப்படும்|பிளாக்|suspend|block).*?(kyc|pan|பான் கார்டு|புதுப்பிக்க|update)",
-            r"(?i)(unga|ungal).*?(account block|suspend).*?(udane|today|kyc|pan)",
+            r"(?i)(வங்கி கணக்கு|account|बैंक खाता|खाता|khata).*?(முடக்கப்படும்|பிளாக்|suspend|block|बंद|ब्लॉक|band).*?(kyc|pan|பான் கார்டு|புதுப்பிக்க|update|केवाईसी|पैन|अपडेट)",
+            r"(?i)(unga|ungal|un|aapka|tumhara)\b.*?(account|bank|khata).*?(block|suspend|close|band).*?(aagum|aayidum|aaga poguthu|ho jayega|udane|turant|aaj|today|kyc|pan|panniduvom|paniduvom)",
+            r"(?i)(kyc|pan|aadhaar).*?(update|renew|link) (pan(n)?(a|unga|anum)|karo|karein|karna).*?(block|suspend|close|band|ilana|illana|warna)",
             r"(?i)(pan card|aadhaar).*?(not linked|pending).*?(block|deactivat)",
         ]
     },
@@ -100,9 +103,10 @@ RULES = [
         "en_reason": "Requests sharing, sending or forwarding confidential OTP or verification code",
         "ta_reason": "ரகசிய ஓடிபி அல்லது சரிபார்ப்புக் குறியீட்டை மற்றவர்களிடம் தெரிவிக்குமாறு கேட்கிறது",
         "patterns": [
-            r"(?i)(share|forward|send|solunga|பகிரவும்|தெரிவிக்கவும்).*?(otp|verification code|ரகசிய எண்).*?(representative|officer|manager|number|\d{10})",
-            r"(?i)(credit aaga|to unblock|verification kaga).*?(otp).*?(share|solunga|send|அனுப்பவும்)",
-            r"(?i)(bank customer care|வங்கி அதிகாரி).*?(otp).*?(share|solunga|forward)",
+            r"(?i)(share|forward|send|solunga|sollunga|anuppunga|anupunga|bhejo|batao|பகிரவும்|தெரிவிக்கவும்|शेयर करें|बताएं|भेजें).*?(otp|verification code|ரகசிய எண்|ओटीपी).*?(representative|officer|manager|number|\d{10})",
+            r"(?i)(otp|pin|verification code|ओटीपी).*?(sollunga|solunga|anuppunga|anupunga|kudunga|kodunga|share pan(n)?unga|bhejo|batao|dijiye|share karo|बताएं|भेजें)",
+            r"(?i)(credit aaga|to unblock|verification kaga).*?(otp).*?(share|solunga|sollunga|send|அனுப்பவும்)",
+            r"(?i)(bank customer care|வங்கி அதிகாரி).*?(otp).*?(share|solunga|sollunga|forward)",
         ]
     },
     {
@@ -112,10 +116,10 @@ RULES = [
         "en_reason": "Trick claiming you must enter UPI PIN or approve collect request to receive money or refunds",
         "ta_reason": "பணம் பெற அல்லது தவறுதலான பணத்தை திருப்பி அனுப்ப UPI PIN போடுமாறு ஏமாற்றுகிறது",
         "patterns": [
-            r"(?i)(enter|input|podunga|போடவும்).*?(upi pin).*?(to receive|to refund|cashback|collect|திருப்பி அனுப்ப)",
-            r"(?i)(mistakenly|thappaa|தவறுதலாக).*?(transferred|sent|அனுப்பிவிட்டேன்).*?(upi pin|click|refund)",
-            r"(?i)(cashback|refund).*?(claim panna|receive panna).*?(upi pin|approve)",
-            r"(?i)(scan (this )?qr).*?(enter upi pin|receive payment)",
+            r"(?i)(enter|input|podunga|poda|dalo|dale|daalo|போடவும்|डालें).*?(upi pin|यूपीआई पिन).*?(to receive|to refund|cashback|collect|panam|kaasu|paise|varum|kidaikum|milenge|पाने|रिफंड|திருப்பி அனுப்ப)",
+            r"(?i)(mistakenly|thappaa|thappa|galti se|தவறுதலாக|गलती से).*?(transferred|sent|anupiten|bhej diya|அனுப்பிவிட்டேன்|भेज दिया).*?(upi pin|click|refund|tirupi|thirupi|wapas)",
+            r"(?i)(cashback|refund).*?(claim panna|receive panna|lene ke liye).*?(upi pin|approve)",
+            r"(?i)(scan (this )?qr).*?(enter upi pin|receive payment|panam varum|paise milenge)",
         ]
     },
     {
@@ -125,8 +129,8 @@ RULES = [
         "en_reason": "Prepaid task fraud promising daily income for liking YouTube videos or rating maps",
         "ta_reason": "யூடியூப் லைக் செய்து தினசரி பணம் சம்பாதிக்கலாம் என ஆசைகாட்டும் போலி வேலை மோசடி",
         "patterns": [
-            r"(?i)(part time job|work from home|வீட்டிலிருந்தே வேலை|பகுதி நேர வேலை).*?(youtube|யூடியூப்|like|லைக்|hotel|review|maps|daily rs|earn rs|சம்பாதிக்கலாம்)",
-            r"(?i)(earn rs \d+ to rs \d+ daily|per day rs \d+ guaranteed).*?(youtube|யூடியூப்|whatsapp|வாட்ஸ்அப்|telegram|டெலிகிராம்|rating)",
+            r"(?i)(part time job|work from home|veetla irunthu|veetilirunthu|ghar baithe|घर बैठे|पार्ट टाइम|வீட்டிலிருந்தே வேலை|பகுதி நேர வேலை).*?(youtube|யூடியூப்|यूट्यूब|like|லைக்|लाइक|hotel|review|maps|daily|earn rs|sambathikkalam|kamao|kamai|कमाएं|சம்பாதிக்கலாம்)",
+            r"(?i)(earn rs \d+ to rs \d+ daily|per day rs \d+ guaranteed|daily \d+ rs sambathikkalam|roz \d+ kamaye).*?(youtube|யூடியூப்|whatsapp|வாட்ஸ்அப்|telegram|டெலிகிராம்|rating)",
             r"(?i)(daily youtube|யூடியூப் வீடியோ).*?(likes|videos|லைக்|சம்பாதிக்க)",
         ]
     },
@@ -137,9 +141,9 @@ RULES = [
         "en_reason": "Unsolicited lottery or lucky draw claim (e.g. KBC, car) asking to claim prize",
         "ta_reason": "கேபிசி அல்லது குலுக்கலில் லட்சக்கணக்கில் பணம் வென்றுள்ளதாகக் கூறும் போலி பரிசு அறிவிப்பு",
         "patterns": [
-            r"(?i)(kbc|lucky draw|லக்கி டிரா|mega draw|lottery).*?(won|win|25 lakh|பரிசு|வென்று)",
-            r"(?i)(congratulations|வாழ்த்துக்கள்).*?(won a brand new|car prize|ரூ 25,00,000|25 lakhs prize)",
-            r"(?i)(claim (your )?prize|collect panna).*?(call \d{10}|registration charge)",
+            r"(?i)(kbc|lucky draw|லக்கி டிரா|mega draw|lottery|parisu|लॉटरी|इनाम|inaam|inam).*?(won|win|25 lakh|adichiruku|jeichitinga|jeichirukinga|jeete|jeeta|vanthuruku|vaangiko|பரிசு|வென்று|जीते)",
+            r"(?i)(congratulations|வாழ்த்துக்கள்|बधाई हो).*?(won a brand new|car prize|ரூ 25,00,000|25 lakhs prize|25 lakh)",
+            r"(?i)(claim (your )?prize|collect panna|panam vaangiko|inaam lene).*?(call \d{10}|registration charge|click|link)",
         ]
     },
     {
@@ -272,7 +276,7 @@ RULES = [
         "en_reason": "Fake telecom alert threatening SIM card deactivation unless KYC/5G upgrade completed",
         "ta_reason": "சிம் கார்டு முடங்கும் என அச்சுறுத்தி போலி 5G அல்லது e-KYC செய்யத் தூண்டுகிறது",
         "patterns": [
-            r"(?i)(sim card|4g sim).*?(blocked|deactivated|முடக்கப்படும்|tonight).*?(5g|e-kyc|biometric|renew)",
+            r"(?i)(sim card|4g sim).*?(blocked|deactivated|block aagum|block aayidum|முடக்கப்படும்|tonight|rathri).*?(5g|e-kyc|biometric|renew|update|call pan(n)?unga|\d{10})",
             r"(?i)(sim-5g-upgrade|airtel alert.*?sim card)",
         ]
     },
@@ -351,6 +355,44 @@ RULES = [
             r"(?i)(online rummy|color prediction|casino|aviator game).*?(bonus|win rs|deposit|sign up)",
             r"(?i)(ஆன்லைன் ரம்மி|கேசினோ).*?(போனஸ்|வெல்லுங்கள்)",
         ]
+    },
+    {
+        "id": "RULE_FREE_MONEY_BAIT",
+        "family": "money_bait",
+        "weight": 0.86,
+        "en_reason": "Promises unrealistic free money or windfall (lakhs/crores) just for clicking a link",
+        "ta_reason": "ஒரு லிங்கை கிளிக் செய்தால் போதும் கோடிக்கணக்கில் அல்லது லட்சக்கணக்கில் பணம் வரும் என ஆசைகாட்டும் மோசடி",
+        "patterns": [
+            r"(?i)(link|https?://[^\s]+|www\.[^\s]+).*?(click|touch|open).*?(\d+\s*(crore|lakh|lakhs|k|rs|rupees)|panam|kaasu|paise|paisa|free money|cash).*?(account|bank|khata|varum|kidaikum|milenge|credit|receive|get|win|pri[zc]e|reward|bonus)",
+            r"(?i)(click|open|visit)\s+(?:this\s+|the\s+|indha\s+|intha\s+|is\s+)?(?:https?://[^\s]+\s+|www\.[^\s]+\s+)?(link|url|https?://[^\s]+|www\.[^\s]+).*?(get|receive|win|claim|earn|varum|kidaikum|milenge|credit).*?(\d+\s*(crore|lakh|lakhs|rs|rupees)|panam|kaasu|paise|paisa|cash\s*pri[zc]e|free\s*money|reward)",
+            r"(?i)(\d+\s*(crore|lakh|lakhs)).*?(account\s*(la|ku|il|mein)?\s*(varum|kidaikum|credit|aayega)|khate\s*(mein|me)\s*(aayega|milenge)|into your account|credited|cash\s*pri[zc]e)",
+            r"(?i)(லிங்க்|லிங்கை).*?(கிளிக்|தொட்டால்).*?(கோடி|லட்சம்|பணம்|ரூ).*?(வரும்|கிடைக்கும்|கணக்கில்)",
+            r"(?i)(लिंक|इस लिंक).*?(क्लिक).*?(करोड़|लाख|पैसे|रुपये).*?(खाते|अकाउंट|मिलेंगे|आएंगे)",
+        ]
+    },
+    {
+        "id": "RULE_SUSPICIOUS_CLICK_LINK",
+        "family": "suspicious_link",
+        "weight": 0.78,
+        "en_reason": "Pushes clicking an unverified link with scam/fraud/phishing or urgent reward bait",
+        "ta_reason": "சந்தேகத்திற்கிடமான அல்லது மோசடி லிங்கை கிளிக் செய்யுமாறு தூண்டுகிறது",
+        "patterns": [
+            r"(?i)(click|open|visit)\s+(this|here|the)?\s*(https?://[^\s]+|www\.[^\s]+|link).*?(scam|fraud|phishing|verify|claim|pri[zc]e|reward|bonus|kyc|urgent)",
+            r"(?i)(scam|fraud|phishing).*?(https?://[^\s]+|www\.[^\s]+|link)",
+            r"(?i)(https?://[^\s]+|www\.[^\s]+|link).*?(for scam|scam link|fake link)",
+        ]
+    },
+    {
+        "id": "RULE_EMAIL_PHISHING",
+        "family": "email_phishing",
+        "weight": 0.82,
+        "en_reason": "Exhibits classic email phishing indicators (fake urgency, invoice/attachment lure, or account suspension)",
+        "ta_reason": "போலி மின்னஞ்சல் மோசடி (அவசர எச்சரிக்கை, போலி பில் அல்லது சந்தேகத்திற்கிடமான இணைப்பு) அறிகுறிகள் உள்ளன",
+        "patterns": [
+            r"(?i)(subject:|from:|reply-to:).*?(urgent|suspended|unauthorized|invoice|wire transfer|verify your account|password expired|action required|security alert|lottery|claim)",
+            r"(?i)(dear (customer|user|beneficiary)|undisclosed recipients).*?(verify|suspended|compromised|click here|inheritance|million usd|overdue invoice)",
+            r"(?i)(attached (invoice|pdf|receipt|document|form)|open the attached).*?(urgent|payment|overdue|password|enable content|macro)",
+        ]
     }
 ]
 
@@ -363,6 +405,7 @@ SAFE_SIGNALS = [
         "patterns": [
             r"(?i)(never share (this )?otp|do not share (this )?otp|வங்கி ஒருபோதும் otp கேட்காது|யாரிடமும் (ஒருபோதும் )?பகிராதீர்கள்|வங்கியிடம் கூட பகிராதீர்கள்|bank officials never ask for otp|keep your (banking )?credentials private)",
             r"(?i)(banks never ask for your confidential|rbi kehta hai|do not share otp or click)",
+            r"(?i)(किसी को भी ओटीपी न बताएं|बैंक कभी ओटीपी नहीं मांगता|bank kabhi otp nahi mangta|otp kisi ko (bhi )?(na|mat) (bataye|batao|share karo))",
         ]
     },
     {
@@ -459,6 +502,18 @@ FAMILY_ADVICE = {
     "olx_army": {
         "en": "Fraudsters frequently impersonate Indian Army personnel on OLX. Remember that scanning a QR code or entering a PIN only SENDS money, never receives it.",
         "ta": "ஓஎல்எக்ஸ் தளத்தில் ராணுவ வீரர் போல் நடித்து ஏமாற்றுவோர் அதிகம். க்யூஆர் ஸ்கேன் செய்து பின் போட்டால் உங்கள் பணம் போய்விடும் என்பதை மறவாதீர்கள்."
+    },
+    "money_bait": {
+        "en": "No genuine bank, company, or government scheme deposits lakhs or crores simply for clicking a link. This is a classic phishing/financial trap—do not click the link or share any details.",
+        "ta": "ஒரு லிங்கை கிளிக் செய்தவுடன் வங்கி கணக்கில் லட்சம் அல்லது கோடி ரூபாய் தானாக வராது. இது பணம் மற்றும் தகவல்களைத் திருடும் மோசடி பொறி—லிங்கை கிளிக் செய்யாதீர்கள்."
+    },
+    "suspicious_link": {
+        "en": "Do not click unverified links shared in SMS, WhatsApp, or email. Always type official bank or service URLs directly into your browser.",
+        "ta": "எஸ்எம்எஸ், வாட்ஸ்அப் அல்லது மின்னஞ்சலில் வரும் நம்பகமற்ற லிங்குகளை கிளிக் செய்யாதீர்கள். அதிகாரப்பூர்வ தளங்களை நேரடியாக உலாவியில் தட்டச்சு செய்யவும்."
+    },
+    "email_phishing": {
+        "en": "Check the sender's actual email domain carefully. Never open unexpected attachments or log in through links inside urgent 'account suspended' or 'invoice overdue' emails.",
+        "ta": "அனுப்புநரின் உண்மையான மின்னஞ்சல் முகவரியை கவனமாக சரிபார்க்கவும். எதிர்பாராத இணைப்புகளை திறக்கவோ அவசர மின்னஞ்சல் லிங்குகளில் உள்நுழையவோ வேண்டாம்."
     }
 }
 
@@ -495,42 +550,86 @@ def normalize_text(text: str) -> str:
 
 def detect_language(text: str) -> str:
     """
-    Detect whether text is Tamil script ('ta'), Tanglish ('tanglish'), or English ('en').
+    Detect whether text is Tamil ('ta'), Hindi ('hi'), Tanglish ('tanglish'), Hinglish ('hinglish'), or English ('en').
     """
     if not text:
         return "en"
 
-    # Count Tamil unicode characters (U+0B80 - U+0BFF)
+    # Count Tamil (U+0B80 - U+0BFF) and Devanagari/Hindi (U+0900 - U+097F) characters
     tamil_chars = len(re.findall(r"[\u0B80-\u0BFF]", text))
-    alpha_chars = len(re.findall(r"[a-zA-Z\u0B80-\u0BFF]", text))
+    hindi_chars = len(re.findall(r"[\u0900-\u097F]", text))
+    alpha_chars = len(re.findall(r"[a-zA-Z\u0B80-\u0BFF\u0900-\u097F]", text))
 
     if alpha_chars > 0 and (tamil_chars / alpha_chars) >= 0.15:
         return "ta"
+    if alpha_chars > 0 and (hindi_chars / alpha_chars) >= 0.15:
+        return "hi"
 
-    # Tanglish word markers
+    # Tanglish word markers (covering common Tamil-in-Latin spellings & suffixes)
     tanglish_markers = [
-        r"\bunga(l)?\b", r"\baagum\b", r"\baachu\b", r"\baagiruku\b", r"\bpannu(nga|m)?\b",
-        r"\bpanren\b", r"\bpanunga\b", r"\bsolunga\b", r"\bkulla\b", r"\binaiku\b",
-        r"\bnaalaiku\b", r"\banupu(nga|ren)?\b", r"\bthappaa\b", r"\biruku\b", r"\bthavirkka\b",
-        r"\bvanga\b", r"\bvaravum\b", r"\bpesuren\b", r"\bmachi\b", r"\bmachan\b",
-        r"\bdei\b", r"\bseri\b", r"\billa\b", r"\bkedaika\b", r"\bkudunga\b", r"\bkaatunga\b",
-        r"\bpudichitanga\b", r"\beduthuko\b", r"\bvarren\b", r"\bthevai\b", r"\bpo(ga|guthu)\b",
-        r"\bkadai\b", r"\bvaliya\b"
+        r"\bunga(l|loda|luku|lukku)?\b", r"\bun(akku|aku|oda|noda)?\b",
+        r"\ben(akku|aku|oda|noda)?\b", r"\bneenga\b", r"\bninga\b", r"\bnaan\b", r"\bnamma\b",
+        r"\baagum\b", r"\baachu\b", r"\baagiruku\b", r"\baayidum\b", r"\baayiruchu\b",
+        r"\bpann?(u|unga|um|i|a|en|iten|iduvom|idunga|uvanga|ala|anum|raanga|ranga)\b",
+        r"\bpanr(en|om)\b", r"\bpanuv(anga|om)\b", r"\bpaniduvom\b",
+        r"\bsoll?(u|unga|i|ren|uren|raanga|ranga)\b", r"\bsonna(nga)?\b",
+        r"\bkulla\b", r"\binn?(aiku|iku|iki)\b", r"\bna?alaik(u|ki)\b", r"\bnethu\b",
+        r"\banup+(u|unga|ren|una|inen|iten|uvanga)\b",
+        r"\bthapp?(aa|a|u)\b", r"\biruk+(u|inga|eenga|anga|en)\b", r"\birunth(u|a|uchu)\b",
+        r"\bthavirkka\b", r"\bva?anga\b", r"\bvaravum\b", r"\bvar(ren|um|ala|uveengala)\b",
+        r"\bvandh(u|uten|uruku|urucha)\b", r"\bvanth(u|uruku|urucha)\b",
+        r"\bpesur(en|om)\b", r"\bmachi\b", r"\bmachan\b", r"\bdei\b", r"\bseri\b",
+        r"\bill(a|ai|ana)\b", r"\bilana\b", r"\bkedaik(a|ala|um)\b", r"\bkidaik(um|ala)\b",
+        r"\bk[uo]d(u|unga)\b", r"\bkaatunga\b", r"\bpudichitanga\b", r"\beduthu(ko)?\b",
+        r"\bedunga\b", r"\bthevai\b", r"\bpo(ga|guthu|nga|chu|yiduchu)\b",
+        r"\bkadai\b", r"\bvaliya\b", r"\bep(di|padi|po)\b", r"\beval(o|avu)\b", r"\bevlo\b",
+        r"\benna\b", r"\benga\b", r"\byaaru\b", r"\byaruku\b",
+        r"\badichiruku\b", r"\bjeich(itinga|irukinga)\b", r"\bvaangiko\b",
+        r"\bveetl(a|uku)\b", r"\bveet(la|uku)\b", r"\bsa?aptingala\b",
+        r"\bkatt(ala|unga|anum)\b", r"\bsambathikkalam\b", r"\btharen\b",
+        r"\bap(ram|param)\b", r"\bippo\b", r"\budane\b", r"\bkandippa\b",
+        r"\bpanam\b", r"\bkaasu\b", r"\bparisu\b", r"\bkadan\b", r"\bkanakku\b",
+        r"\brathri\b", r"\bmaniku\b", r"\bnerathula\b",
+        r"\btheriy(uma|ala)\b", r"\bpuriyala\b", r"\bmudiy(ala|um)\b",
+        r"\bvenum\b", r"\bvendam\b", r"\bpod(u|unga)\b", r"\bpa?arunga\b", r"\bkel(u|unga)\b",
+        r"\bintha\b", r"\bindha\b", r"\bantha\b", r"\bandha\b",
+        r"\bathu\b", r"\badhu\b", r"\bithu\b", r"\bidhu\b", r"\bavanga\b", r"\bivanga\b"
     ]
-    tgl_hits = 0
     text_lower = text.lower()
-    for marker in tanglish_markers:
-        if re.search(marker, text_lower):
-            tgl_hits += 1
+    tgl_hits = sum(1 for marker in tanglish_markers if re.search(marker, text_lower))
 
+    # Hinglish word markers (Hindi written in Latin script)
+    hinglish_markers = [
+        r"\baap(ka|ke|ki|ko)?\b", r"\btumhar(a|e|i)\b", r"\bhamar(a|e|i)\b", r"\bhumar(a|e|i)\b",
+        r"\bkaise\b", r"\bkaisa\b", r"\bkaisi\b", r"\bkya\b", r"\bkyu(n)?\b", r"\bkahan\b",
+        r"\bnahi(n)?\b", r"\bkaro\b", r"\bkarein\b", r"\bkarenge\b", r"\bkarna\b", r"\bkarke\b",
+        r"\bkarog(e|i)\b", r"\bkareg(a|i)\b", r"\bhoga\b", r"\bhogi\b", r"\bhain\b",
+        r"\braha\b", r"\brahi\b", r"\brahe\b", r"\bbhejo\b", r"\bbheja\b", r"\bbhejiye\b",
+        r"\bbatao\b", r"\bbataiye\b", r"\bpais(a|e)\b", r"\brupaye\b", r"\bkhata\b", r"\bkhate\b",
+        r"\bjaldi\b", r"\bturant\b", r"\babhi\b", r"\baaj\b", r"\braat\b", r"\bsubah\b", r"\bshaam\b",
+        r"\bghar\b", r"\bjaankari\b", r"\bjankari\b", r"\bdhokha\b", r"\bfarzi\b", r"\bnakli\b",
+        r"\binaam\b", r"\bjeete\b", r"\bjeeta\b", r"\bnaukri\b", r"\bkamai\b", r"\bkamao\b",
+        r"\bmileg(a|i)\b", r"\bmilenge\b", r"\bdijiye\b", r"\blijiye\b", r"\bchahiye\b",
+        r"\bzaroori\b", r"\bjaruri\b", r"\byeh\b", r"\bwoh\b", r"\bapn(a|e|i)\b",
+        r"\bbahut\b", r"\bzyada\b", r"\btheek\b", r"\bachh?a\b", r"\bshukriya\b", r"\bdhanyawad\b",
+        r"\bnamaste\b", r"\bdekho\b", r"\bdekhiye\b", r"\bsuno\b", r"\bsamjho\b", r"\bboliye\b",
+        r"\bpadega\b", r"\bsakt(e|a|i)\b", r"\bbandh\b", r"\bkhatam\b", r"\bbijli\b",
+        r"\bthana\b", r"\bgiraftar\b", r"\bmuft\b", r"\bwarna\b", r"\bbhaithe\b", r"\bbaithe\b",
+        r"\bmein\b", r"\bpar\b.*?\bclick\b", r"\bke liye\b", r"\bho jayeg(a|i)\b"
+    ]
+    hgl_hits = sum(1 for marker in hinglish_markers if re.search(marker, text_lower))
+
+    if tgl_hits == 0 and hgl_hits == 0:
+        return "en"
+    if hgl_hits > tgl_hits:
+        return "hinglish"
     if tgl_hits >= 1:
         return "tanglish"
-
-    return "en"
+    return "hinglish"
 
 def extract_urls(text: str):
-    """Find all URLs in the text."""
-    url_pattern = r"(https?://[^\s]+)"
+    """Find all URLs in the text, including http(s):// and www. domains."""
+    url_pattern = r"(https?://[^\s]+|www\.[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,}(?:/[^\s]*)?)"
     return re.findall(url_pattern, text)
 
 def is_official_domain(hostname: str) -> bool:
@@ -548,7 +647,8 @@ def analyze_url(url: str):
     """
     findings = []
     try:
-        parsed = urlparse(url)
+        parse_target = url if url.lower().startswith(("http://", "https://")) else "http://" + url
+        parsed = urlparse(parse_target)
         hostname = (parsed.hostname or "").lower()
         if not hostname:
             return findings

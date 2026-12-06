@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from threading import Lock
 from flask import Flask, request, jsonify, send_from_directory
 from app.engine import check_message, MODEL_VERSION, get_model
+from app.file_scanner import scan_uploaded_file
 
 # Environment configurations
 MAX_MESSAGE_LENGTH = int(os.environ.get("KAVASAM_MAX_LENGTH", "2000"))
@@ -47,6 +48,8 @@ stats_counters = {
     "languages": {
         "ta": 0,
         "tanglish": 0,
+        "hi": 0,
+        "hinglish": 0,
         "en": 0
     }
 }
@@ -218,6 +221,41 @@ def create_app():
             "count": len(results),
             "results": results
         }), 200
+
+    # 4b. Check uploaded file (PDF, PNG/JPG/JPEG, ZIP, RAR, TXT, EML)
+    @app.route("/api/v1/check/file", methods=["POST"])
+    def check_file():
+        client_ip = request.remote_addr or "127.0.0.1"
+        if is_rate_limited(client_ip):
+            return jsonify({
+                "error": "Rate limit exceeded. Please wait a minute.",
+                "status": 429
+            }), 429
+
+        if "file" not in request.files:
+            return jsonify({"error": "No file part in request. Expected form field 'file'.", "status": 400}), 400
+
+        uploaded = request.files["file"]
+        if not uploaded or not uploaded.filename:
+            return jsonify({"error": "No file selected.", "status": 400}), 400
+
+        try:
+            file_bytes = uploaded.read()
+            start_time = time.time()
+            result = scan_uploaded_file(file_bytes, uploaded.filename)
+            latency_ms = (time.time() - start_time) * 1000
+        except ValueError as ve:
+            return jsonify({"error": str(ve), "status": 400}), 400
+        except Exception as exc:
+            logger.warning(f"FILE_SCAN_ERROR: {type(exc).__name__}")
+            return jsonify({"error": f"Failed to inspect uploaded file: {str(exc)}", "status": 400}), 400
+
+        logger.info(
+            f"FILE_CHECK: ext={result['file_info']['extension']} verdict={result['verdict']} "
+            f"risk={result['risk']}% lang={result['detected_language']} latency={latency_ms:.1f}ms"
+        )
+        record_stats(result["verdict"], result["detected_language"])
+        return jsonify(result), 200
 
     # 5. User feedback
     @app.route("/api/v1/feedback", methods=["POST"])
