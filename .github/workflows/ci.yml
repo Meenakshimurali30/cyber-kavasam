@@ -23,6 +23,11 @@ jobs:
         python-version: ${{ matrix.python-version }}
         cache: 'pip'
 
+    - name: Install system dependencies (OCR & Archive)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng libarchive-tools
+
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
