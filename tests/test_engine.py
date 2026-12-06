@@ -395,6 +395,10 @@ def test_hindi_hinglish_email_and_www_scams():
     assert r_cash["risk"] >= 70
     assert len(r_cash["highlight_spans"]) >= 1
 
+    r_crore_word = check_message("to get one crore click this www.cashfree.com")
+    assert r_crore_word["verdict"] == "Likely Scam"
+    assert r_crore_word["risk"] >= 70
+
     r_hi = check_message("आपका बैंक खाता आज बंद हो जाएगा, तुरंत केवाईसी अपडेट करें")
     assert r_hi["detected_language"] == "hi"
     assert r_hi["verdict"] == "Likely Scam"
