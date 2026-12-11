@@ -2,9 +2,9 @@
 
 > **Citizen Scam Detection & Reporting Assistant for Tamil Nadu**  
 > *Developed by **Meenakshi M** for the Viksit Bharat Hackathon.*  
-> *A bilingual, privacy-first AI & heuristic shield detecting SMS and WhatsApp fraud in Tamil Script, Tanglish, and English.*
+> *A bilingual, privacy-first AI & heuristic shield detecting SMS and WhatsApp fraud in Tamil, Tanglish, Hindi, Hinglish, and English.*
 
-[![CI](https://github.com/cyber-kavasam/cyber-kavasam/actions/workflows/ci.yml/badge.svg)](https://github.com/cyber-kavasam/cyber-kavasam/actions/workflows/ci.yml)
+[![CI](https://github.com/Meenakshimurali30/cyber-kavasam/actions/workflows/ci.yml/badge.svg)](https://github.com/Meenakshimurali30/cyber-kavasam/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12 | 3.13](https://img.shields.io/badge/Python-3.12%20%7C%203.13-brightgreen.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](Dockerfile)
@@ -31,7 +31,7 @@ Existing threat detectors fail these citizens because:
 
 ## 🛡️ Core Features
 
-- **Trilingual Comprehension**: Native support for **Tamil Script** (`ta`), **Tanglish** (`tanglish`), and **English** (`en`).
+- **Multilingual Comprehension**: Tamil, Tanglish, Hindi, Hinglish and English, plus screenshot, PDF, ZIP and email file scanning.
 - **Hybrid Scoring Architecture**: 60% Heuristic Rules (26+ weighted patterns combined via Noisy-OR) + 40% Machine Learning (Char n-gram TF-IDF with Logistic Regression).
 - **Zero "Cry-Wolf" Safe Handling**: Distinguishes "Never share your OTP" (security advice) from "Share OTP with bank officer" (phishing), while recognizing legitimate ride-share/food delivery OTPs.
 - **Explainable AI with Visual Highlights**: Suspicious phrases are marked directly in the text without using dangerous `innerHTML`.
@@ -138,7 +138,7 @@ run.bat
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/cyber-kavasam/cyber-kavasam.git
+   git clone https://github.com/Meenakshimurali30/cyber-kavasam.git
    cd cyber-kavasam
    ```
 

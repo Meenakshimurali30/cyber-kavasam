@@ -47,3 +47,8 @@ data/feedback.csv
 # OS files
 .DS_Store
 Thumbs.db
+
+*.zip
+cyber-kavasam/
+*.png
+!docs/*.png
