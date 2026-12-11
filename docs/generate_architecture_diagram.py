@@ -57,7 +57,7 @@ def generate_diagram():
             ax.text(mx, my + 0.15, label, ha='center', va='bottom', fontsize=8, color='#cbd5e1')
 
     # 1. User & Client Layer (Left)
-    draw_box(0.5, 5.2, 2.8, 1.4, "USER INPUT TIER", "SMS / WhatsApp Text\n(Tamil, Tanglish, English)", accent_blue)
+    draw_box(0.5, 5.2, 2.8, 1.4, "USER INPUT TIER", "Text or File Upload (PDF/Image/ZIP)\nTamil, Tanglish, Hindi,\nHinglish, English", accent_blue)
     draw_box(0.5, 3.2, 2.8, 1.5, "FRONTEND UI (No Framework)", "Vanilla HTML5 / CSS3 / ES6\nTheme Switcher & Bilingual I18n\nAria-live & Zero InnerHTML", accent_green)
     draw_box(0.5, 1.0, 2.8, 1.6, "REPORTING ACTIONS", "Direct 1930 Helpline Dial\nChakshu (sancharsaathi.gov.in)\n1-Click Cybercrime Complaint Draft", accent_red)
 
